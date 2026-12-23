@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#172554">
+  <meta name="description" content="Photo Overlay Editor - edit foto dan tambahkan logo langsung dari HP.">
+  <title>Photo Overlay Editor</title>
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <div class="brand"><span class="brand-icon">▧</span><div><h1>Photo Overlay Editor</h1><p>Tambahkan logo atau foto ke foto utama</p></div></div>
+  <span id="installHint" class="install-hint">Bisa dipasang di HP</span>
+</header>
+<main>
+  <section class="panel">
+    <h2>1. Pilih foto</h2>
+    <label class="field-label" for="mainFiles">Foto utama <small>(bisa pilih beberapa foto)</small></label>
+    <input id="mainFiles" type="file" accept="image/*" multiple>
+    <label class="field-label" for="overlayFile">Logo / foto yang akan ditempel</label>
+    <input id="overlayFile" type="file" accept="image/*">
+    <p class="tip">Pemrosesan dilakukan langsung di browser HP. Foto tidak dikirim ke server.</p>
+  </section>
+
+  <section class="panel">
+    <h2>2. Atur posisi dan tampilan</h2>
+    <div class="control"><div><label for="size">Ukuran overlay</label><output id="sizeVal">25%</output></div><input id="size" type="range" min="3" max="100" value="25"></div>
+    <div class="control"><div><label for="x">Posisi horizontal</label><output id="xVal">50%</output></div><input id="x" type="range" min="0" max="100" value="50"></div>
+    <div class="control"><div><label for="y">Posisi vertikal</label><output id="yVal">50%</output></div><input id="y" type="range" min="0" max="100" value="50"></div>
+    <div class="control"><div><label for="opacity">Transparansi</label><output id="opacityVal">100%</output></div><input id="opacity" type="range" min="0" max="100" value="100"></div>
+    <div class="control"><div><label for="rotation">Rotasi</label><output id="rotationVal">0°</output></div><input id="rotation" type="range" min="-180" max="180" value="0"></div>
+    <button id="reset" class="secondary" type="button">Reset pengaturan</button>
+  </section>
+
+  <section class="panel preview-panel">
+    <div class="section-heading"><h2>3. Preview</h2><span id="photoCount">Belum ada foto</span></div>
+    <div class="canvas-wrap"><canvas id="preview"></canvas><div id="emptyState">Pilih foto utama dan overlay untuk melihat hasil</div></div>
+    <div class="actions">
+      <button id="downloadOne" type="button" disabled>Download foto ini (JPG)</button>
+      <button id="downloadAll" type="button" disabled>Download semua (ZIP)</button>
+    </div>
+    <p id="status" class="status" role="status">Siap digunakan.</p>
+  </section>
+  <section class="panel">
+    <h2>Petunjuk singkat</h2>
+    <ol><li>Pilih satu atau beberapa foto utama.</li><li>Pilih logo/foto overlay (PNG transparan disarankan untuk logo).</li><li>Atur ukuran, posisi, transparansi, dan rotasi.</li><li>Download satu foto atau semua foto sekaligus dalam ZIP.</li></ol>
+  </section>
+</main>
+<footer>Photo Overlay Editor · PWA · Untuk Android dan iPhone</footer>
+<script src="https://cdn.jsdelivr.net/npm/jszip@3.10.1/dist/jszip.min.js"></script>
+<script src="app.js"></script>
+<script>
+if ('serviceWorker' in navigator) window.addEventListener('load', () => navigator.serviceWorker.register('./sw.js').catch(()=>{}));
+</script>
+</body></html>

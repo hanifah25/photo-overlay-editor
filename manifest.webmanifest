@@ -1,0 +1,15 @@
+{
+  "name": "Photo Overlay Editor",
+  "short_name": "Photo Overlay",
+  "description": "Tambahkan logo atau foto ke foto utama langsung dari HP.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#f1f5f9",
+  "theme_color": "#172554",
+  "icons": [
+    {"src":"icon-192.png","sizes":"192x192","type":"image/png"},
+    {"src":"icon-512.png","sizes":"512x512","type":"image/png"}
+  ]
+}
